@@ -10,6 +10,8 @@ export const POST = async (req: Request) => {
 
   try {
     const body = await req.json(); // Parse the incoming request body
+    body.createdAt = new Date(body.createdAt);
+
     const validatedFields = IncomeSchema.safeParse(body);
     
     if (!validatedFields.success) {
@@ -22,7 +24,7 @@ export const POST = async (req: Request) => {
       );
     }
 
-    const { title, amount, description, icon } = validatedFields.data;
+    const { title, amount, description, icon, createdAt } = validatedFields.data;
 
     // getting userID
     const userId = await currentUserId();
@@ -35,6 +37,7 @@ export const POST = async (req: Request) => {
       amount,
       description,
       icon,
+      createdAt: createdAt ? new Date(createdAt) : new Date(),
     });
 
     await newIncome.save(); // Save the new user to the database

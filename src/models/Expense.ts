@@ -2,6 +2,7 @@ import mongoose, { Schema, ObjectId, Document } from 'mongoose';
 
 // TypeScript interface for Expense
 export interface IExpense extends Document {
+  _id: mongoose.Types.ObjectId;
   createdBy: ObjectId; 
   budgetId: ObjectId;
   title: string; 
@@ -53,7 +54,6 @@ const ExpenseSchema: Schema<IExpense> = new Schema(
       default: Date.now,
     },
   },
-  { timestamps: true } 
 );
 
 // Create the Expense model, or use an existing one to avoid model overwriting errors

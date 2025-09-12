@@ -1,4 +1,3 @@
-/* eslint-disable max-lines */
 'use client'
 
 import React, { type FC, useState, useEffect, useRef } from 'react'
@@ -283,7 +282,7 @@ export const DateRangePicker: FC<DateRangePickerProps> & {
 
   useEffect(() => {
     checkPreset()
-  }, [range])
+  }, [range, checkPreset])
 
   const PresetButton = ({
     preset,
@@ -324,7 +323,7 @@ export const DateRangePicker: FC<DateRangePickerProps> & {
       openedRangeRef.current = range
       openedRangeCompareRef.current = rangeCompare
     }
-  }, [isOpen])
+  }, [isOpen, range, rangeCompare])
 
   return (
     <Popover

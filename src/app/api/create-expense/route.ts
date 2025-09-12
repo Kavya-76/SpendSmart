@@ -28,8 +28,6 @@ export const POST = async (req: Request) => {
 
     // getting userID
     const userId = await currentUserId();
-    console.log("Date: ",createdAt);
-
     
     // Create a new budget
     const newExpense: IExpense = new ExpenseModel({

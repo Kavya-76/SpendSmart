@@ -10,6 +10,7 @@ export const PUT = async (req: Request) => {
   try {
     const { id, type, ...body } = await req.json(); // Parse the incoming request body
     body.createdAt = new Date(body.createdAt);
+    // console.log(type)
     const itemId = String(id); // Extract expense ID
     const userId = await currentUserId();
 
@@ -54,6 +55,8 @@ export const PUT = async (req: Request) => {
             },
             { new: true } // Return the updated document
         );
+
+        // console.log(updatedIncome)
         
         return NextResponse.json(
             { success: "Income Updated Successfully", data: updatedIncome },

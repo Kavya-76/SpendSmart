@@ -1,15 +1,17 @@
 import React from 'react'
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog'
-import { Trash } from 'lucide-react'
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '@/components/ui/alert-dialog'
 import axios from 'axios'
 import { toast } from 'sonner'
 
 interface DeleteItemProps{
     itemId: string;
     type: string;
+    open: boolean;
+    refreshData: ()=> void
+    onClose: () => void;
 }
 
-const DeleteItem:React.FC<DeleteItemProps> = ({itemId, type}) => {
+const DeleteItemDialog:React.FC<DeleteItemProps> = ({itemId, type, open, refreshData, onClose}) => {
     const Type = type.charAt(0).toUpperCase()+type.slice(1);
     const deleteItem = async () => {
         try {
@@ -19,7 +21,9 @@ const DeleteItem:React.FC<DeleteItemProps> = ({itemId, type}) => {
                 type
             }
           });
+          refreshData();
           toast.success(`${Type} deleted!`);
+          onClose();
         } catch (error) {
           console.error("Error deleting: ", error);
         }
@@ -27,18 +31,17 @@ const DeleteItem:React.FC<DeleteItemProps> = ({itemId, type}) => {
 
   return (
     <div>
-      <AlertDialog>
-            <AlertDialogTrigger asChild>
-              {/* <Button className="flex gap-2 rounded-full" variant="destructive"> */}
+      <AlertDialog open={open} onOpenChange={onClose}>
+            {/* <AlertDialogTrigger asChild>
+                <Button className="flex gap-2 rounded-full" variant="destructive">
                 <Trash className="h-8 w-8 items-center rounded-lg p-2 text-red-500 bg-red-500/10" />
-              {/* </Button> */}
-            </AlertDialogTrigger>
+            </AlertDialogTrigger> */}
             <AlertDialogContent>
               <AlertDialogHeader>
                 <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                 <AlertDialogDescription>
                   This action cannot be undone. This will permanently delete
-                  your current budget along with expenses and remove your data
+                  your current {type} and remove your data
                   from our servers.
                 </AlertDialogDescription>
               </AlertDialogHeader>
@@ -54,4 +57,4 @@ const DeleteItem:React.FC<DeleteItemProps> = ({itemId, type}) => {
   )
 }
 
-export default DeleteItem
+export default DeleteItemDialog

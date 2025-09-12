@@ -2,6 +2,7 @@ import mongoose, { Schema, ObjectId, Document } from 'mongoose';
 
 // TypeScript interface for Income
 export interface IIncome extends Document {
+  _id: mongoose.Types.ObjectId;
   createdBy: ObjectId; 
   title: string;
   amount: number; 
@@ -59,7 +60,6 @@ const IncomeSchema: Schema<IIncome> = new Schema(
       default: Date.now,
     },
   },
-  { timestamps: true } 
 );
 
 // Create the Income model, or use an existing one to avoid model overwriting errors

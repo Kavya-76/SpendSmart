@@ -9,7 +9,7 @@ export const GET = async () => {
 
   try {
     const userId = await currentUserId();
-    console.log(userId)
+    // console.log(userId)
     const budgets = await BudgetModel.aggregate([
         {
           $match: {

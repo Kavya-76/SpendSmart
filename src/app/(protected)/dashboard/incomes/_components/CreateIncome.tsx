@@ -41,6 +41,7 @@ const CreateIncome: React.FC<CreateIncomeProps> = ({ refreshData }) => {
           title,
           amount,
           description,
+          createdAt: createdAt || new Date(),
         })
         .then(() => {
           refreshData();
@@ -128,10 +129,12 @@ const CreateIncome: React.FC<CreateIncomeProps> = ({ refreshData }) => {
               />
             </div>
             <div className="mt-2">
-              {/* <Label htmlFor="description" className="text-right">
-                Income Description
-              </Label> */}
-              <DatePicker date={createdAt} setDate={setCreatedAt} />
+              <Label htmlFor="date" className="text-right">
+                Income Date
+              </Label>
+              <div id="date">
+                <DatePicker date={createdAt} setDate={setCreatedAt} />
+              </div>
             </div>
           </div>
           <DialogFooter className="sm:justify-start">
