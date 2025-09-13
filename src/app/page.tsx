@@ -1,5 +1,5 @@
 // import { Poppins } from "next/font/google";
-import Header from "./_components/Header";
+import Navbar from "./_components/Navbar";
 import Hero from "./_components/Hero";
 
 // const font = Poppins({
@@ -10,7 +10,7 @@ import Hero from "./_components/Hero";
 export default function Home() {
   return (
     <>
-      <Header />
+      <Navbar />
       <Hero />
     </>
   );
